@@ -131,9 +131,7 @@
   for (part_file, part_data) in components {
     import "./Submittal_Data_Sheets/" + part_data.manufacturer + "/" + part_file + ".typ": comp
 
-    if part_data.sheet == 1 {
-      test_cat = comp.catalog
-    }
+    test_cat = comp.catalog
     cat = comp.catalog
 
     if test_cat.len() > 20 {
@@ -143,6 +141,7 @@
         test_cat = test_cat.slice(0, count: i * 20) + sym.zws + test_cat.slice(i * 20)
         i = i + 1
       }
+      cat = test_cat
     }
 
     comp = ([#link(label(str(part_data.sheet)))[#part_data.sheet]], comp.manufacturer, cat, comp.description)
@@ -225,7 +224,7 @@
     import "./Submittal_Data_Sheets/" + part_data.manufacturer + "/" + part_file + ".typ": comp
     sheet_rows.push((
       [#part_data.qty],
-      [Mfg: #comp.manufacturer: #comp.description #linebreak() Model Number: #comp.catalog #linebreak() #linebreak() Tags/Service: #linebreak() #part_data.tags.join(", ") / #comp.service #linebreak() #linebreak() Specifications: #linebreak() #list(indent: 1em, ..comp.specs) #linebreak() ],
+      [Mfg: #comp.manufacturer: #comp.description #linebreak() Model Number: #comp.catalog #linebreak() #linebreak() Tags/Service: #linebreak() #part_data.tags.join(", ") / #part_data.service #linebreak() #linebreak() Specifications: #linebreak() #list(indent: 1em, ..comp.specs) #linebreak() ],
     ))
   }
 } else {
