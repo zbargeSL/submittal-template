@@ -57,7 +57,7 @@
   Table of Contents
 ]
 
-#if comments.len() > 0 or is_resubmittal {
+#if comments.len() > 0 or submittal_type == RESUBMITTAL {
   linebreak()
   link(<Comments>)[*Comments*]
 }
@@ -86,7 +86,7 @@
   #link(<Drawings>)[*Drawings*]
 ]
 
-#if comments.len() > 0 or is_resubmittal [
+#if comments.len() > 0 or submittal_type == RESUBMITTAL [
   #linebreak()
   #linebreak()
   #pagebreak()
@@ -118,7 +118,9 @@
   *Record Submittal Comment Confirmations:*
 
   #for (resub_comment, response) in resub_comments {
-    [+ #resub_comment #linebreak()#linebreak() *Sherwood Logan Response:* #linebreak()#linebreak() #response #linebreak()#linebreak()]
+    [
+      + #resub_comment #linebreak()#linebreak() *Sherwood Logan Response:* #linebreak()#linebreak() #response #linebreak()#linebreak()
+    ]
   }
 ]
 
